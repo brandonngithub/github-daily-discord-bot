@@ -201,7 +201,7 @@ def create_activity_dashboard(activity, output_path):
     if not activity:
         image = Image.new("RGB", (600, 180), "#17181c")
         draw = ImageDraw.Draw(image)
-        message = "NO ONE CONTRIBUTED YESTERDAY"
+        message = "NO CONTRIBUTIONS"
         font = get_font(32, bold=True)
         text_bbox = draw.textbbox((0, 0), message, font=font)
         text_width = text_bbox[2] - text_bbox[0]
