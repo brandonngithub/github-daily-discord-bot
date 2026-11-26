@@ -10,15 +10,15 @@ from io import BytesIO
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 GITHUB_USERS = [
-    # "brandonngithub",
-    # "nbkurian11",
-    # "Harshk10-star",
-    # "TarunK-EE",
-    # "amarz45",
-    # "loboa763",
-    # "vickenpogosyan",
-    # "harito-git",
-    # "sf-1000"
+    "brandonngithub",
+    "nbkurian11",
+    "Harshk10-star",
+    "TarunK-EE",
+    "amarz45",
+    "loboa763",
+    "vickenpogosyan",
+    "harito-git",
+    "sf-1000"
 ]
 
 GITHUB_TOKEN = os.environ["GH_TOKEN"]
