@@ -11,13 +11,13 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 GITHUB_USERS = [
     "brandonngithub",
-    "nbkurian11",
+    # "nbkurian11",
     "Harshk10-star",
     "TarunK-EE",
     "amarz45",
     "loboa763",
     "vickenpogosyan",
-    "harito-git",
+    # "harito-git",
     "sf-1000"
 ]
 
@@ -198,6 +198,26 @@ def draw_fire_icon(draw, x, y, size=18):
 
 
 def create_activity_dashboard(activity, output_path):
+    if not activity:
+        image = Image.new("RGB", (600, 180), "#17181c")
+        draw = ImageDraw.Draw(image)
+        message = "NO ONE CONTRIBUTED YESTERDAY"
+        font = get_font(32, bold=True)
+        text_bbox = draw.textbbox((0, 0), message, font=font)
+        text_width = text_bbox[2] - text_bbox[0]
+        text_height = text_bbox[3] - text_bbox[1]
+        draw.text(
+            (
+                (image.width - text_width) // 2 - text_bbox[0],
+                (image.height - text_height) // 2 - text_bbox[1],
+            ),
+            message,
+            fill="#ed4245",
+            font=font,
+        )
+        image.save(output_path, format="PNG")
+        return
+
     card_width = 180
     card_height = 230
     gap = 14
