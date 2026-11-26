@@ -140,7 +140,7 @@ def format_report_date(report_date):
     else:
         suffix = {1: "st", 2: "nd", 3: "rd"}.get(day % 10, "th")
 
-    return f"{report_date.strftime('%A %B')} {day}{suffix}"
+    return f"{report_date.strftime('%B')} {day}{suffix}"
 
 
 def format_active_days(active_days):
