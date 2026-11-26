@@ -1,3 +1,3 @@
-# github-activity-tracker
+# github-daily-discord-bot
 
 .
