@@ -21,39 +21,6 @@ GITHUB_USERS = [
     "sf-1000"
 ]
 
-DISCORD_NAMES = {
-    "brandonngithub": "7brv",
-    "nbkurian11": "youngneezy",
-    "Harshk10-star": "_harsh_0052",
-    "TarunK-EE": "freeddawg",
-    "amarz45": "amaral455",
-    "loboa763": "rllymyself",
-    "vickenpogosyan": "vic2slick_",
-    "harito-git": ".curryyt",
-    "sf-1000": "simi0892"
-}
-
-DISCORD_AVATARS = {
-    "brandonngithub":
-        "https://raw.githubusercontent.com/brandonngithub/github-activity-tracker/main/avatars/brandon.png",
-    "nbkurian11":
-        "https://raw.githubusercontent.com/brandonngithub/github-activity-tracker/main/avatars/noel.png",
-    "Harshk10-star":
-        "https://raw.githubusercontent.com/brandonngithub/github-activity-tracker/main/avatars/harsh.png",
-    "TarunK-EE":
-        "https://raw.githubusercontent.com/brandonngithub/github-activity-tracker/main/avatars/tarun.png",
-    "amarz45":
-        "https://raw.githubusercontent.com/brandonngithub/github-activity-tracker/main/avatars/amar.png",
-    "loboa763":
-        "https://raw.githubusercontent.com/brandonngithub/github-activity-tracker/main/avatars/allister.png",
-    "vickenpogosyan":
-        "https://raw.githubusercontent.com/brandonngithub/github-activity-tracker/main/avatars/vicken.png",
-    "harito-git":
-        "https://raw.githubusercontent.com/brandonngithub/github-activity-tracker/main/avatars/harit.png",
-    "sf-1000":
-        "https://raw.githubusercontent.com/brandonngithub/github-activity-tracker/main/avatars/simi.png"
-}
-
 GITHUB_TOKEN = os.environ["GH_TOKEN"]
 DISCORD_WEBHOOK = os.environ["DISCORD_WEBHOOK"]
 
@@ -163,14 +130,7 @@ def get_streak(username, target_date):
 
 
 def get_avatar_url(username):
-    return DISCORD_AVATARS.get(
-        username,
-        f"https://github.com/{username}.png?size=128",
-    )
-
-
-def get_display_name(username):
-    return DISCORD_NAMES.get(username, username)
+    return f"https://github.com/{username}.png?size=128"
 
 
 def format_report_date(report_date):
@@ -263,14 +223,13 @@ def create_activity_dashboard(activity, output_path):
             width=2,
         )
 
-        display_name = get_display_name(username)
         username_font = get_font(15, bold=True)
         username_width = draw.textbbox(
-            (0, 0), display_name, font=username_font
+            (0, 0), username, font=username_font
         )[2]
         draw.text(
             (x + (card_width - username_width) // 2, y + 14),
-            display_name,
+            username,
             fill="#f2f3f5",
             font=username_font,
         )
@@ -348,7 +307,7 @@ def main():
         monthly_active_days, key=lambda entry: entry[1], reverse=True
     )[:5]
     leaderboard_text = "\n".join(
-        f"{position}. **{get_display_name(username)}** — "
+        f"{position}. **{username}** — "
         f"{format_active_days(active_days)}"
         for position, (username, active_days) in enumerate(leaderboard, start=1)
     )
@@ -367,7 +326,7 @@ def main():
             "name": f"✅ Contributions ({len(committed)})",
             "value": (
                 "\n".join(
-                    get_display_name(username)
+                    username
                     for username, _ in committed
                 )
                 if committed else "Nobody had contributions yesterday."
@@ -377,7 +336,7 @@ def main():
             "name": f"❌ No contributions ({len(inactive)})",
             "value": (
                 "\n".join(
-                    get_display_name(username)
+                    username
                     for username in inactive
                 )
                 if inactive else "Everyone had contributions!"
