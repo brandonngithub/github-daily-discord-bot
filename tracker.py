@@ -278,7 +278,6 @@ def main():
     yesterday = datetime.now(timezone.utc).date() - timedelta(days=1)
     month_start = yesterday.replace(day=1)
 
-    committed = []
     inactive = []
     daily_totals = []
     monthly_active_days = []
@@ -298,7 +297,6 @@ def main():
 
         if count > 0:
             streak = get_streak(username, yesterday)
-            committed.append((username, streak))
             daily_totals.append((username, streak))
         else:
             inactive.append(username)
@@ -320,29 +318,12 @@ def main():
     }
 
     daily_embed = {
-        "title": format_report_date(yesterday),
+        "title": f"❌ No Contributions — {format_report_date(yesterday)}",
         "color": 0x5865F2,
-        "fields": [{
-            "name": f"✅ Contributions ({len(committed)})",
-            "value": (
-                "\n".join(
-                    username
-                    for username, _ in committed
-                )
-                if committed else "Nobody had contributions yesterday."
-            ),
-            "inline": False,
-        }, {
-            "name": f"❌ No contributions ({len(inactive)})",
-            "value": (
-                "\n".join(
-                    username
-                    for username in inactive
-                )
-                if inactive else "Everyone had contributions!"
-            ),
-            "inline": False,
-        }],
+        "description": (
+            "\n".join(inactive)
+            if inactive else "Everyone had contributions!"
+        ),
     }
 
     with tempfile.NamedTemporaryFile(suffix=".png") as image_file:
